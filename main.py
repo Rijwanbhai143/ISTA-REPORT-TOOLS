@@ -606,7 +606,9 @@ def build_driver(proxy=None):
     o.add_experimental_option("excludeSwitches", ["enable-automation"])
     o.add_experimental_option("useAutomationExtension", False)
     o.add_argument(f"user-agent={UA}")
-    o.add_argument("--disable-gpu")
+    for _flag in ("--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"):
+        if _flag not in SOPTS:
+            o.add_argument(_flag)
     o.add_argument("--log-level=3")
     ext_path = None
     if proxy and proxy.scheme.startswith("socks"):
